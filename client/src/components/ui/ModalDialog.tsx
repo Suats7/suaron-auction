@@ -149,16 +149,16 @@ export function ModalDialog({
       style={{ '--dialog-max-w': maxWidth } as React.CSSProperties}
       {...({ closedby: 'any' } as Record<string, string>)}
     >
-      <div className="flex items-start justify-between gap-4 border-b border-white/10 px-5 py-4 sm:px-6">
+      <div className="flex items-start justify-between gap-3 border-b border-white/10 px-4 py-3.5 sm:gap-4 sm:px-6 sm:py-4">
         <div className="min-w-0">
           <h1
             id={titleId}
-            className="font-display text-lg font-bold tracking-tight text-white sm:text-xl"
+            className="font-display text-base font-bold tracking-tight text-white sm:text-xl"
           >
             {title}
           </h1>
           {subtitle ? (
-            <p className="mt-1 text-sm text-[#9BA4B5]">{subtitle}</p>
+            <p className="mt-1 text-xs text-[#9BA4B5] sm:text-sm">{subtitle}</p>
           ) : null}
         </div>
         <button
@@ -170,7 +170,7 @@ export function ModalDialog({
           <X className="h-4 w-4" aria-hidden="true" />
         </button>
       </div>
-      <div className="suaron-scroll px-5 py-5 sm:px-6">{children}</div>
+      <div className="suaron-scroll safe-bottom px-4 py-4 sm:px-6 sm:py-5">{children}</div>
     </dialog>
   );
 }

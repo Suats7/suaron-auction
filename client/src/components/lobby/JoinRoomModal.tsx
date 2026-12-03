@@ -66,6 +66,8 @@ export function JoinRoomModal({
             required
             minLength={4}
             maxLength={12}
+            autoCapitalize="characters"
+            autoComplete="off"
             placeholder="Örn: X7K9M2"
             value={roomCode}
             onChange={(e) => setRoomCode(e.target.value.toUpperCase())}
@@ -92,7 +94,7 @@ export function JoinRoomModal({
             placeholder="Adınızı yazın..."
             value={playerName}
             onChange={(e) => setPlayerName(e.target.value)}
-            className="suaron-input mt-1.5 w-full rounded-xl border border-white/15 bg-[#0B0D12] px-3.5 py-2.5 text-sm text-white outline-none focus:border-[#F5C542]"
+            className="suaron-input mt-1.5 w-full rounded-xl border border-white/15 bg-[#0B0D12] px-3.5 py-2.5 text-base text-white outline-none focus:border-[#F5C542] sm:text-sm"
           />
           <div className="suaron-field-error">
             <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -141,18 +143,18 @@ export function JoinRoomModal({
           </div>
         </div>
 
-        <div className="flex items-center justify-end gap-2.5 border-t border-white/10 pt-4">
+        <div className="flex flex-col-reverse items-stretch justify-end gap-2.5 border-t border-white/10 pt-4 sm:flex-row sm:items-center">
           <button
             type="button"
             onClick={onClose}
-            className="rounded-xl border border-white/15 px-4 py-2 text-sm font-medium text-white/80 hover:bg-white/5"
+            className="rounded-xl border border-white/15 px-4 py-2.5 text-sm font-medium text-white/80 hover:bg-white/5"
           >
             İptal
           </button>
           <button
             type="submit"
             disabled={busy}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#2196F3] px-5 py-2 text-sm font-bold text-white transition hover:bg-sky-400 disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#2196F3] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-sky-400 disabled:opacity-50"
           >
             <LogIn className="h-4 w-4" aria-hidden="true" />
             <span>{busy ? 'Bağlanılıyor...' : 'Odaya Bağlan'}</span>

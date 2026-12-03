@@ -100,27 +100,35 @@ function TeamControlCard({
   else if (cantAffordMin)
     disabledReason = `Min. ${minValidBid}${currency} için bütçe yetersiz`;
 
+  const isMyTurnNow = !isPaused && !hasPassed && !isHighest && !wrongTurn && !rosterFull;
   const passButtonLabel = isLeaveToOpponent
     ? `Rakibe Bırak (0${currency})`
     : 'Pas';
 
   return (
-    <div className={`rounded-xl border p-3.5 ${borderTheme}`}>
-      <div className="mb-2.5 flex items-center justify-between gap-2">
-        <span
-          className={`font-display text-sm font-bold tracking-wide uppercase ${
-            isBlue ? 'text-sky-300' : 'text-rose-300'
-          }`}
-        >
-          {player.name}
-        </span>
-        <span className="font-mono-num text-xs font-semibold text-[#9BA4B5]">
+    <div className={`rounded-xl border p-3 sm:p-3.5 ${borderTheme}`}>
+      <div className="mb-2 flex items-center justify-between gap-2">
+        <div className="flex min-w-0 items-center gap-2">
+          <span
+            className={`font-display truncate text-sm font-bold tracking-wide uppercase ${
+              isBlue ? 'text-sky-300' : 'text-rose-300'
+            }`}
+          >
+            {player.name}
+          </span>
+          {isMyTurnNow ? (
+            <span className="shrink-0 rounded bg-[#F5C542]/20 px-1.5 py-0.5 font-mono-num text-[10px] font-extrabold text-[#F5C542] uppercase">
+              Sıra Sende
+            </span>
+          ) : null}
+        </div>
+        <span className="font-mono-num shrink-0 text-[11px] font-semibold text-[#9BA4B5] sm:text-xs">
           {disabledReason || `KALAN: ${player.remainingBudget}${currency}`}
         </span>
       </div>
 
       {equalSquad && !wrongTurn && !isPaused && !rosterFull && opponentCannotBid && player.remainingBudget > 0 ? (
-        <div className="mb-2.5 rounded-lg border border-[#F5C542]/35 bg-[#F5C542]/10 px-2.5 py-1.5 text-[11px] font-medium text-[#F5C542]">
+        <div className="mb-2 rounded-lg border border-[#F5C542]/35 bg-[#F5C542]/10 px-2.5 py-1.5 text-[11px] font-medium text-[#F5C542]">
           Rakibin bütçesi tükendi: Teklifle alabilir ya da{' '}
           <strong>Rakibe Bırak</strong> yapabilirsin.
         </div>
@@ -150,7 +158,7 @@ function TeamControlCard({
       ) : (
         <>
           {/* Broadcast Console Quick Keys */}
-          <div className="grid grid-cols-4 gap-2">
+          <div className="grid grid-cols-4 gap-1.5 sm:gap-2">
             {state.settings.quickBidSteps.map((step, idx) => {
               const targetBid =
                 state.currentBidder === null && idx === 0
@@ -163,7 +171,7 @@ function TeamControlCard({
                   type="button"
                   disabled={!canBid || exceeds}
                   onClick={() => onBid(team, targetBid)}
-                  className={`font-mono-num rounded-lg px-2 py-2 text-xs font-extrabold transition disabled:cursor-not-allowed disabled:opacity-35 ${consoleBtn}`}
+                  className={`font-mono-num rounded-lg px-1.5 py-2.5 text-xs font-extrabold transition disabled:cursor-not-allowed disabled:opacity-35 sm:px-2 sm:py-2 ${consoleBtn}`}
                 >
                   {targetBid}
                   {currency}
@@ -175,7 +183,7 @@ function TeamControlCard({
               type="button"
               disabled={!canBid || player.remainingBudget < minValidBid}
               onClick={() => onBid(team, player.remainingBudget)}
-              className="console-key-gold rounded-lg px-2 py-2 text-xs font-extrabold uppercase transition disabled:cursor-not-allowed disabled:opacity-35"
+              className="console-key-gold rounded-lg px-1.5 py-2.5 text-xs font-extrabold uppercase transition disabled:cursor-not-allowed disabled:opacity-35 sm:px-2 sm:py-2"
               title="Tüm kalan bütçe ile teklif ver"
             >
               All-In
@@ -191,10 +199,11 @@ function TeamControlCard({
                 onBid(team, parsed);
               }
             }}
-            className="mt-3 flex flex-wrap items-center gap-2"
+            className="mt-2.5 grid grid-cols-[68px_1fr_auto] items-center gap-1.5 sm:mt-3 sm:flex sm:flex-wrap sm:gap-2"
           >
             <input
               type="number"
+              inputMode="numeric"
               min={minValidBid}
               max={Math.max(minValidBid, player.remainingBudget)}
               step={1}
@@ -202,12 +211,12 @@ function TeamControlCard({
               value={customAmount}
               onChange={(e) => setCustomAmount(e.target.value)}
               aria-label={`${player.name} özel teklif miktarı`}
-              className="font-mono-num w-20 min-w-0 shrink-0 rounded-lg border border-white/20 bg-[#090B10] px-2.5 py-2 text-xs font-bold text-white outline-none focus:border-[#F5C542] disabled:opacity-40"
+              className="font-mono-num w-full min-w-0 rounded-lg border border-white/20 bg-[#090B10] px-2 py-2 text-base font-bold text-white outline-none focus:border-[#F5C542] disabled:opacity-40 sm:w-20 sm:shrink-0 sm:px-2.5 sm:text-xs"
             />
             <button
               type="submit"
               disabled={!canBid}
-              className="console-key-dark min-w-[84px] flex-1 whitespace-nowrap rounded-lg px-3 py-2 text-xs font-bold uppercase transition disabled:cursor-not-allowed disabled:opacity-35"
+              className="console-key-dark min-w-0 flex-1 whitespace-nowrap rounded-lg px-2.5 py-2.5 text-xs font-bold uppercase transition disabled:cursor-not-allowed disabled:opacity-35 sm:min-w-[84px] sm:px-3 sm:py-2"
             >
               Teklif Ver
             </button>
@@ -215,7 +224,7 @@ function TeamControlCard({
               type="button"
               disabled={!canPass}
               onClick={() => onPass(team)}
-              className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg px-3 py-2 text-xs font-bold uppercase transition disabled:cursor-not-allowed disabled:opacity-35 ${
+              className={`inline-flex shrink-0 items-center justify-center gap-1 whitespace-nowrap rounded-lg px-2.5 py-2.5 text-xs font-bold uppercase transition disabled:cursor-not-allowed disabled:opacity-35 sm:px-3 sm:py-2 ${
                 isLeaveToOpponent
                   ? 'border border-[#F5C542]/50 bg-[#F5C542]/15 text-[#F5C542] hover:bg-[#F5C542]/25'
                   : 'console-key-dark text-[#CBD5E1] hover:text-amber-200'
@@ -257,33 +266,33 @@ export function BidControls({
   return (
     <section
       aria-label="Açık artırma konsolu ve ilerleme"
-      className="bg-carbon broadcast-panel space-y-4 rounded-2xl p-4 sm:p-5"
+      className="bg-carbon broadcast-panel safe-bottom sticky bottom-0 z-20 space-y-3 rounded-t-2xl border-t-2 border-[#F5C542]/45 p-3 shadow-[0_-12px_32px_rgba(0,0,0,0.7)] md:static md:space-y-4 md:rounded-2xl md:border-t md:border-white/12 md:p-5 md:shadow-none"
     >
       {/* Broadcast Progress Telemetry */}
-      <div className="space-y-2">
+      <div className="space-y-1.5 sm:space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
             <span className="font-display font-bold tracking-wide text-white uppercase">
               İlerleme:{' '}
               <span className="font-mono-num text-[#F5C542]">
-                {state.history.length} / {state.totalCharacters}
+                {state.history.length}/{state.totalCharacters}
               </span>
             </span>
-            <span className="text-emerald-300">
+            <span className="hidden text-emerald-300 sm:inline">
               Dağıtılan: <strong className="font-mono-num">{soldCount}</strong>
             </span>
             {skippedCount > 0 ? (
-              <span className="text-[#9BA4B5]">
+              <span className="hidden text-[#9BA4B5] sm:inline">
                 Atlanan:{' '}
                 <strong className="font-mono-num">{skippedCount}</strong>
               </span>
             ) : null}
-            <span className="text-sky-300">
+            <span className="hidden text-sky-300 sm:inline">
               Kalan: <strong className="font-mono-num">{remainingCount}</strong>
             </span>
             {state.settings.equalSquadMode && state.settings.maxRosterSize ? (
-              <span className="rounded bg-[#F5C542]/15 px-2 py-0.5 font-mono-num font-bold text-[#F5C542]">
-                Hedef: {state.settings.maxRosterSize} vs{' '}
+              <span className="rounded bg-[#F5C542]/15 px-1.5 py-0.5 font-mono-num text-[11px] font-bold text-[#F5C542] sm:px-2">
+                {state.settings.maxRosterSize} vs{' '}
                 {state.settings.maxRosterSize}
               </span>
             ) : null}
@@ -293,7 +302,7 @@ export function BidControls({
           </span>
         </div>
 
-        <div className="h-2.5 overflow-hidden rounded-full bg-[#090B10]">
+        <div className="h-2 overflow-hidden rounded-full bg-[#090B10] sm:h-2.5">
           <div
             className="h-full rounded-full transition-all duration-300"
             style={{
@@ -308,7 +317,7 @@ export function BidControls({
       {/* Console Controls */}
       {showBlue || showRed ? (
         <div
-          className={`grid gap-3 ${
+          className={`grid gap-2.5 sm:gap-3 ${
             showBlue && showRed ? 'md:grid-cols-2' : 'grid-cols-1'
           }`}
         >
@@ -341,8 +350,8 @@ export function BidControls({
 
       {/* Host Hammer Action */}
       {isHost ? (
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-3">
-          <p className="text-xs text-[#9BA4B5]">
+        <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-white/10 pt-2.5 sm:gap-3 sm:pt-3">
+          <p className="hidden text-xs text-[#9BA4B5] sm:block">
             {state.currentBidder
               ? `Çekiç vurulduğunda ${state.currentCharacter?.name}, ${state.currentBid}${state.settings.currencySymbol} karşılığında ${state.players[state.currentBidder].name} kadrosuna geçer.`
               : state.settings.equalSquadMode
@@ -353,7 +362,7 @@ export function BidControls({
             type="button"
             disabled={state.status !== 'active'}
             onClick={onFinalize}
-            className="console-key-gold inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-extrabold tracking-wide uppercase disabled:cursor-not-allowed disabled:opacity-40"
+            className="console-key-gold inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-extrabold tracking-wide uppercase disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto sm:px-5"
           >
             <Gavel className="h-4 w-4" aria-hidden="true" />
             <span>

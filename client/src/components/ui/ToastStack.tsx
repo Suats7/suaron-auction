@@ -18,7 +18,7 @@ export function ToastStack({ toasts, onDismiss }: ToastStackProps) {
     <aside
       aria-live="polite"
       aria-label="Bildirimler"
-      className="pointer-events-none fixed inset-x-0 bottom-4 z-50 flex flex-col items-center gap-2 px-4 sm:items-end sm:px-6"
+      className="pointer-events-none fixed inset-x-0 top-14 z-50 flex flex-col items-center gap-2 px-3 sm:top-auto sm:bottom-4 sm:items-end sm:px-6"
     >
       {toasts.map((toast) => {
         const styleMap = {

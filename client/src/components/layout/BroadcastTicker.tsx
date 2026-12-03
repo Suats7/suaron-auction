@@ -67,14 +67,16 @@ export function BroadcastTicker({
 
   return (
     <div
-      className="broadcast-ticker-wrap border-b border-white/10 bg-[#080A0E]"
+      className={`broadcast-ticker-wrap border-b border-white/10 bg-[#080A0E] ${
+        roomState ? 'hidden sm:block' : ''
+      }`}
       data-paused={paused ? 'true' : 'false'}
     >
-      <div className="mx-auto flex max-w-[1480px] items-center gap-3 px-4 py-1.5 sm:px-6">
-        <div className="broadcast-skew shrink-0 bg-[#F44336] px-2.5 py-0.5 shadow-md shadow-[#F44336]/25">
-          <span className="broadcast-unskew font-display flex items-center gap-1.5 text-[11px] font-bold tracking-widest text-white uppercase">
+      <div className="mx-auto flex max-w-[1480px] items-center gap-2 px-3 py-1 sm:gap-3 sm:px-6 sm:py-1.5">
+        <div className="broadcast-skew shrink-0 bg-[#F44336] px-2 py-0.5 shadow-md shadow-[#F44336]/25 sm:px-2.5">
+          <span className="broadcast-unskew font-display flex items-center gap-1 text-[10px] font-bold tracking-widest text-white uppercase sm:gap-1.5 sm:text-[11px]">
             <Radio className="h-3 w-3" aria-hidden="true" />
-            <span>{roomState ? 'CANLI YAYIN' : 'STÜDYO AKIŞI'}</span>
+            <span>{roomState ? 'CANLI YAYIN' : 'STÜDYO'}<span className="hidden sm:inline">{roomState ? '' : ' AKIŞI'}</span></span>
           </span>
         </div>
 
@@ -103,17 +105,18 @@ export function BroadcastTicker({
         <button
           type="button"
           onClick={() => setPaused((p) => !p)}
+          aria-label={paused ? 'Yayın şeridini oynat' : 'Yayın şeridini duraklat'}
           className="inline-flex shrink-0 items-center gap-1 rounded-md border border-white/15 bg-[#151922] px-2 py-0.5 text-[11px] font-semibold text-[#9BA4B5] transition hover:border-[#F5C542]/50 hover:text-white"
         >
           {paused ? (
             <>
               <Play className="h-3 w-3 text-[#F5C542]" aria-hidden="true" />
-              <span>Şeridi Oynat</span>
+              <span className="hidden sm:inline">Şeridi Oynat</span>
             </>
           ) : (
             <>
               <Pause className="h-3 w-3" aria-hidden="true" />
-              <span>Şeridi Duraklat</span>
+              <span className="hidden sm:inline">Şeridi Duraklat</span>
             </>
           )}
         </button>

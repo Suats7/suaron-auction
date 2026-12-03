@@ -20,14 +20,32 @@
   --color-scrollbar-thumb: #364158;
   scrollbar-color: var(--color-scrollbar-thumb) var(--color-scrollbar-track);
   accent-color: #F5C542;
+  --target-size: 24px;
   --in-oklab: ;
   --in-oklch: ;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --target-size: 44px;
+  }
 }
 
 @supports (background: linear-gradient(in oklab, white, black)) {
   :root {
     --in-oklab: in oklab;
     --in-oklch: in oklch;
+  }
+}
+
+html {
+  scroll-padding-top: calc(4.25rem + env(safe-area-inset-top, 0px));
+  scroll-padding-bottom: calc(12rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 768px) {
+  html {
+    scroll-padding-bottom: 2rem;
   }
 }
 
@@ -52,7 +70,64 @@ body {
     );
   color: #FFFFFF;
   font-family: var(--font-sans);
+  overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
+}
+
+@layer base {
+  img,
+  video {
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+
+  :where(a, code) {
+    overflow-wrap: anywhere;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  :where(
+    button,
+    select,
+    textarea,
+    input:not([type="checkbox"], [type="radio"]),
+    [role="button"],
+    label:has(input[type="checkbox"], input[type="radio"])
+  ) {
+    min-block-size: var(--target-size);
+    min-inline-size: var(--target-size);
+  }
+
+  :where([role="button"], label:has(input[type="checkbox"], input[type="radio"])) {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  @media (pointer: coarse) {
+    :where(input, select, textarea) {
+      font-size: 1rem;
+    }
+  }
+}
+
+@layer utilities {
+  .safe-top {
+    padding-top: max(0.5rem, env(safe-area-inset-top, 0px));
+  }
+
+  .safe-bottom {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+  }
 }
 
 #root {
@@ -192,6 +267,64 @@ body {
   min-inline-size: 0;
 }
 
+/* Container-responsive Auction Stage Showcase */
+.stage-container {
+  container: stage / inline-size;
+}
+
+.stage-card-layout {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: 104px minmax(0, 1fr);
+  grid-template-areas:
+    "portrait meta"
+    "bid bid";
+  align-items: start;
+}
+
+.stage-portrait-col {
+  grid-area: portrait;
+  inline-size: 104px;
+}
+
+.stage-meta-col {
+  grid-area: meta;
+  min-inline-size: 0;
+}
+
+.stage-bid-col {
+  grid-area: bid;
+  min-inline-size: 0;
+}
+
+@container stage (inline-size >= 30rem) {
+  .stage-card-layout {
+    column-gap: 1.25rem;
+    row-gap: 1rem;
+    grid-template-columns: 205px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    grid-template-areas:
+      "portrait meta"
+      "portrait bid";
+    align-items: center;
+  }
+
+  .stage-portrait-col {
+    inline-size: 205px;
+    align-self: center;
+  }
+}
+
+@container stage (inline-size >= 38rem) {
+  .stage-card-layout {
+    grid-template-columns: 245px minmax(0, 1fr);
+  }
+
+  .stage-portrait-col {
+    inline-size: 245px;
+  }
+}
+
 /* Broadcast Panels with Multi-layered Shadows */
 .broadcast-panel {
   border: 1px solid rgb(255 255 255 / 0.12);
@@ -310,8 +443,14 @@ body {
   transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
   will-change: transform;
 
-  @media (prefers-reduced-motion: no-preference) {
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) {
     transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  }
+}
+
+@media (hover: none) {
+  .foil-card-inner {
+    will-change: auto;
   }
 }
 
@@ -382,8 +521,8 @@ dialog.suaron-dialog {
   border-radius: 1.25rem;
   background-color: #151922;
   color: #FFFFFF;
-  inline-size: min(94dvw, var(--dialog-max-w, 42rem));
-  max-block-size: 90dvh;
+  inline-size: min(96dvw, var(--dialog-max-w, 42rem));
+  max-block-size: 92dvh;
   box-shadow: 0 24px 70px rgb(0 0 0 / 0.75), 0 0 0 1px rgb(245 197 66 / 0.16);
   opacity: 0;
   transition-property: opacity, transform, display, overlay;

@@ -41,23 +41,24 @@ export function TopNav({
 }: TopNavProps) {
   return (
     <header className="sticky top-0 z-30 border-b border-[#F5C542]/25 bg-[#090B10]/95 backdrop-blur-md">
-      <div className="mx-auto flex max-w-[1480px] flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
+      <div className="safe-top mx-auto flex max-w-[1480px] flex-wrap items-center justify-between gap-1.5 px-2.5 py-1.5 sm:gap-3 sm:px-6 sm:py-2.5">
         <button
           type="button"
           onClick={() => onNavigate('lobby')}
-          className="group flex items-center gap-3 rounded-xl text-left focus-visible:outline-2 focus-visible:outline-[#F5C542]"
+          aria-label="SUARON AUCTION Ana Menü"
+          className="group flex min-w-0 items-center gap-1.5 rounded-xl text-left focus-visible:outline-2 focus-visible:outline-[#F5C542] sm:gap-3"
         >
-          <span className="broadcast-skew relative flex h-10 w-11 items-center justify-center border border-[#F5C542]/60 bg-[#151922] shadow-lg shadow-[#F5C542]/15 transition group-hover:border-[#F5C542]">
+          <span className="broadcast-skew relative flex h-8 w-8 shrink-0 items-center justify-center border border-[#F5C542]/60 bg-[#151922] shadow-lg shadow-[#F5C542]/15 transition group-hover:border-[#F5C542] sm:h-10 sm:w-11">
             <Gavel
-              className="broadcast-unskew h-5 w-5 text-[#F5C542]"
+              className="broadcast-unskew h-4 w-4 text-[#F5C542] sm:h-5 sm:w-5"
               aria-hidden="true"
             />
           </span>
-          <span>
-            <span className="font-display block text-base font-bold tracking-wider text-white uppercase sm:text-xl">
+          <span className="min-w-0">
+            <span className="font-display block text-[13px] font-bold tracking-wide text-white uppercase sm:text-xl sm:tracking-wider">
               SUARON <span className="text-[#F5C542]">AUCTION</span>
             </span>
-            <span className="font-mono-num block text-[10px] font-bold tracking-[0.2em] text-[#9BA4B5] uppercase">
+            <span className="font-mono-num hidden text-[10px] font-bold tracking-[0.2em] text-[#9BA4B5] uppercase sm:block">
               BROADCAST ARENA · STUDIO EDITION
             </span>
           </span>
@@ -65,33 +66,43 @@ export function TopNav({
 
         <nav
           aria-label="Ana gezinme"
-          className="flex flex-wrap items-center gap-2"
+          className="flex flex-wrap items-center gap-1 sm:gap-2"
         >
           <button
             type="button"
             onClick={() => onNavigate('lobby')}
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold tracking-wide uppercase transition sm:text-sm ${
+            aria-label="Ana Menü"
+            aria-current={activeView === 'lobby' ? 'page' : undefined}
+            className={`items-center justify-center gap-1.5 rounded-lg border px-2 py-1.5 text-xs font-bold tracking-wide uppercase transition sm:px-3 sm:text-sm ${
+              activeView === 'lobby' ? 'hidden sm:inline-flex' : 'inline-flex'
+            } ${
               activeView === 'lobby'
                 ? 'border-[#F5C542]/70 bg-[#F5C542]/15 text-[#F5C542]'
                 : 'border-white/12 bg-[#151922] text-white/85 hover:border-white/30 hover:text-white'
             }`}
           >
-            <Home className="h-4 w-4" aria-hidden="true" />
-            <span>Ana Menü</span>
+            <Home className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span className="hidden sm:inline">Ana Menü</span>
           </button>
 
           {hasActiveRoom ? (
             <button
               type="button"
               onClick={() => onNavigate('arena')}
-              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold tracking-wide uppercase transition sm:text-sm ${
+              aria-label={`Aktif Yayın (${roomCode})`}
+              aria-current={activeView === 'arena' ? 'page' : undefined}
+              className={`items-center gap-1.5 rounded-lg border px-2 py-1.5 text-xs font-bold tracking-wide uppercase transition sm:px-3 sm:text-sm ${
+                activeView === 'arena' ? 'hidden sm:inline-flex' : 'inline-flex'
+              } ${
                 activeView === 'arena'
                   ? 'border-[#2196F3]/70 bg-[#2196F3]/20 text-sky-200'
                   : 'border-white/12 bg-[#151922] text-white/85 hover:border-white/30 hover:text-white'
               }`}
             >
-              <Swords className="h-4 w-4" aria-hidden="true" />
-              <span>Yayın ({roomCode})</span>
+              <Swords className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>
+                Yayın<span className="hidden sm:inline"> ({roomCode})</span>
+              </span>
             </button>
           ) : null}
 
@@ -120,29 +131,32 @@ export function TopNav({
           <button
             type="button"
             onClick={() => onNavigate('categories')}
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold tracking-wide uppercase transition sm:text-sm ${
+            aria-label="Kategoriler"
+            aria-current={activeView === 'categories' ? 'page' : undefined}
+            className={`inline-flex items-center justify-center gap-1.5 rounded-lg border px-2 py-1.5 text-xs font-bold tracking-wide uppercase transition sm:px-3 sm:text-sm ${
               activeView === 'categories'
                 ? 'border-[#F5C542]/70 bg-[#F5C542]/15 text-[#F5C542]'
                 : 'border-white/12 bg-[#151922] text-white/85 hover:border-white/30 hover:text-white'
             }`}
           >
-            <FolderKanban className="h-4 w-4" aria-hidden="true" />
+            <FolderKanban className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span className="hidden sm:inline">Kategoriler</span>
           </button>
 
           <button
             type="button"
             onClick={onOpenSettings}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/12 bg-[#151922] px-3 py-1.5 text-xs font-bold tracking-wide text-white/85 uppercase transition hover:border-white/30 hover:text-white sm:text-sm"
+            aria-label="Ayarlar"
+            className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/12 bg-[#151922] px-2 py-1.5 text-xs font-bold tracking-wide text-white/85 uppercase transition hover:border-white/30 hover:text-white sm:px-3 sm:text-sm"
           >
-            <Settings className="h-4 w-4" aria-hidden="true" />
+            <Settings className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span className="hidden sm:inline">Ayarlar</span>
           </button>
 
           <button
             type="button"
             onClick={onToggleSound}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/12 bg-[#151922] text-white/80 transition hover:border-white/30 hover:text-white"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/12 bg-[#151922] text-white/80 transition hover:border-white/30 hover:text-white"
             aria-label={soundEnabled ? 'Ses efektlerini kapat' : 'Ses efektlerini aç'}
             title={soundEnabled ? 'Ses Açık' : 'Ses Kapalı'}
           >
@@ -156,10 +170,14 @@ export function TopNav({
           <button
             type="button"
             onClick={onOpenCreateGame}
-            className="console-key-gold inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-extrabold tracking-wide uppercase transition sm:text-sm"
+            className={`console-key-gold shrink-0 items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-extrabold tracking-wide uppercase transition sm:gap-1.5 sm:px-3.5 sm:text-sm ${
+              activeView === 'arena' ? 'hidden sm:inline-flex' : 'inline-flex'
+            }`}
           >
-            <Plus className="h-4 w-4" aria-hidden="true" />
-            <span>Yeni Oyun</span>
+            <Plus className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>
+              Yeni<span className="hidden sm:inline"> Oyun</span>
+            </span>
           </button>
         </nav>
       </div>

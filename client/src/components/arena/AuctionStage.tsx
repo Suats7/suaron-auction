@@ -109,15 +109,15 @@ export function AuctionStage({
       />
 
       {/* Broadcast Stage Top Toolbar */}
-      <div className="broadcast-stripes relative flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-4 py-3 sm:px-6">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="broadcast-skew bg-[#F5C542] px-2.5 py-0.5 text-[#0B0D12]">
+      <div className="broadcast-stripes relative flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-3 py-2 sm:px-6 sm:py-3">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <span className="broadcast-skew hidden bg-[#F5C542] px-2.5 py-0.5 text-[#0B0D12] sm:inline-block">
             <span className="broadcast-unskew font-display block text-xs font-bold tracking-wider uppercase">
               {state.categoryName}
             </span>
           </span>
           <span
-            className={`rounded-md border px-2.5 py-0.5 text-[11px] font-bold tracking-wider uppercase ${statusBadge.cls}`}
+            className={`rounded-md border px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase sm:px-2.5 sm:text-[11px] ${statusBadge.cls}`}
           >
             {statusBadge.label}
           </span>
@@ -131,6 +131,7 @@ export function AuctionStage({
               }}
               className="inline-flex items-center gap-1.5 rounded-md border border-[#F5C542]/45 bg-[#090B10]/90 px-2.5 py-0.5 text-xs font-bold text-[#F5C542] transition hover:bg-[#F5C542]/15"
               title="Davet bağlantısını kopyala"
+              aria-label={`Oda ${state.roomCode} davet bağlantısını kopyala`}
             >
               <span className="font-mono-num">ODA: {state.roomCode}</span>
               {copied ? (
@@ -142,10 +143,10 @@ export function AuctionStage({
           ) : null}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
           {secondsLeft !== null ? (
             <span
-              className={`font-mono-num inline-flex items-center gap-1 rounded-md border px-2.5 py-1 text-xs font-bold ${
+              className={`font-mono-num inline-flex items-center gap-1 rounded-md border px-2 py-1 text-xs font-bold sm:px-2.5 ${
                 secondsLeft <= 5
                   ? 'border-[#F44336]/60 bg-[#F44336]/20 text-rose-200'
                   : 'border-white/15 bg-[#090B10] text-[#F5C542]'
@@ -162,19 +163,21 @@ export function AuctionStage({
                 <button
                   type="button"
                   onClick={onPause}
-                  className="console-key-dark inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-bold"
+                  aria-label="Yayını duraklat"
+                  className="console-key-dark inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-bold sm:px-3"
                 >
                   <Pause className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Duraklat</span>
+                  <span className="hidden sm:inline">Duraklat</span>
                 </button>
               ) : state.status === 'paused' ? (
                 <button
                   type="button"
                   onClick={onResume}
-                  className="inline-flex items-center gap-1 rounded-lg border border-emerald-400/60 bg-emerald-500/20 px-3 py-1.5 text-xs font-bold text-emerald-200 transition hover:bg-emerald-500/30"
+                  aria-label="Yayını devam ettir"
+                  className="inline-flex items-center gap-1 rounded-lg border border-emerald-400/60 bg-emerald-500/20 px-2.5 py-1.5 text-xs font-bold text-emerald-200 transition hover:bg-emerald-500/30 sm:px-3"
                 >
                   <Play className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Devam Et</span>
+                  <span className="hidden sm:inline">Devam Et</span>
                 </button>
               ) : null}
 
@@ -182,11 +185,12 @@ export function AuctionStage({
                 type="button"
                 disabled={!state.canUndo}
                 onClick={onUndo}
-                className="console-key-dark inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-bold disabled:opacity-35"
+                aria-label="Son teklif, pas veya satışı geri al"
+                className="console-key-dark inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-bold disabled:opacity-35 sm:px-3"
                 title="Son teklif, pas veya satışı geri al"
               >
                 <Undo2 className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Geri Al</span>
+                <span className="hidden sm:inline">Geri Al</span>
               </button>
 
               <button
@@ -203,21 +207,21 @@ export function AuctionStage({
         </div>
       </div>
 
-      <div className="relative p-4 sm:p-6">
+      <div className="relative p-3 sm:p-6">
         {/* Previous Round Broadcast Banner */}
         {state.lastResolution ? (
           <div
             key={`${state.lastResolution.character.id}-${state.lastResolution.resolvedAt}`}
-            className="animate-stamp-enter mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/15 bg-[#090B10]/90 px-3.5 py-2 text-xs"
+            className="animate-stamp-enter mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/15 bg-[#090B10]/90 px-3 py-1.5 text-xs sm:mb-4 sm:px-3.5 sm:py-2"
           >
-            <div className="flex items-center gap-2">
-              <Gavel className="h-3.5 w-3.5 text-[#F5C542]" aria-hidden="true" />
+            <div className="flex min-w-0 items-center gap-2">
+              <Gavel className="h-3.5 w-3.5 shrink-0 text-[#F5C542]" aria-hidden="true" />
               {state.lastResolution.status === 'sold' &&
               state.lastResolution.winner ? (
-                <span className="text-white/90">
-                  Önceki kart:{' '}
+                <span className="truncate text-white/90">
+                  Önceki:{' '}
                   <strong className="text-white">
-                    {state.lastResolution.character.name}
+                    {state.lastResolution.character.name.split(' · ')[0]}
                   </strong>{' '}
                   →{' '}
                   <strong
@@ -231,17 +235,17 @@ export function AuctionStage({
                   </strong>
                 </span>
               ) : (
-                <span className="text-[#9BA4B5]">
-                  Önceki kart:{' '}
+                <span className="truncate text-[#9BA4B5]">
+                  Önceki:{' '}
                   <strong className="text-white">
-                    {state.lastResolution.character.name}
+                    {state.lastResolution.character.name.split(' · ')[0]}
                   </strong>{' '}
-                  teklif almadığı için atlandı.
+                  atlandı.
                 </span>
               )}
             </div>
             {state.lastResolution.status === 'sold' ? (
-              <span className="font-mono-num rounded bg-[#F5C542]/18 px-2 py-0.5 font-extrabold text-[#F5C542]">
+              <span className="font-mono-num shrink-0 rounded bg-[#F5C542]/18 px-2 py-0.5 font-extrabold text-[#F5C542]">
                 {state.lastResolution.finalPrice}
                 {currency}
               </span>
@@ -249,63 +253,64 @@ export function AuctionStage({
           </div>
         ) : null}
 
-        {/* Main 3D Collectible Foil Card Showcase */}
+        {/* Main 3D Collectible Foil Card Showcase (Container-Responsive) */}
         {character ? (
-          <div
-            key={character.id}
-            className="animate-card-reveal grid gap-5 md:grid-cols-[245px_1fr] md:items-center"
-          >
-            <div className="mx-auto w-full max-w-[245px]">
-              <CharacterPortrait
-                name={character.name}
-                imageUrl={character.imageUrl}
-                accentColor={
-                  state.currentBidder === 'blue'
-                    ? '#2196F3'
-                    : state.currentBidder === 'red'
-                      ? '#F44336'
-                      : '#F5C542'
-                }
-                interactive3d
-                foilTone={foilTone}
-                lotLabel={`LOT #${String(state.currentRoundIndex + 1).padStart(2, '0')}`}
-              />
-            </div>
+          <div className="stage-container">
+            <div
+              key={character.id}
+              className="animate-card-reveal stage-card-layout"
+            >
+              <div className="stage-portrait-col">
+                <CharacterPortrait
+                  name={character.name}
+                  imageUrl={character.imageUrl}
+                  accentColor={
+                    state.currentBidder === 'blue'
+                      ? '#2196F3'
+                      : state.currentBidder === 'red'
+                        ? '#F44336'
+                        : '#F5C542'
+                  }
+                  interactive3d
+                  foilTone={foilTone}
+                  lotLabel={`LOT #${String(state.currentRoundIndex + 1).padStart(2, '0')}`}
+                  className="!max-w-full"
+                />
+              </div>
 
-            <div className="flex min-w-0 flex-col justify-between space-y-4">
-              <div>
-                <div className="flex flex-wrap items-center gap-2 text-xs text-[#9BA4B5]">
+              <div className="stage-meta-col">
+                <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-[#9BA4B5] sm:gap-2 sm:text-xs">
                   <span className="font-mono-num rounded bg-white/10 px-2 py-0.5 font-bold text-white">
-                    KART #{state.currentRoundIndex + 1} / {state.totalCharacters}
+                    KART #{state.currentRoundIndex + 1}/{state.totalCharacters}
                   </span>
                   {character.basePrice !== null ? (
                     <span className="font-mono-num rounded border border-[#F5C542]/35 bg-[#F5C542]/12 px-2 py-0.5 font-bold text-[#F5C542]">
-                      Taban Değer: {character.basePrice}
+                      Taban: {character.basePrice}
                       {currency}
                     </span>
                   ) : null}
-                  <span className="font-mono-num text-[10px] tracking-wider text-[#9BA4B5] uppercase">
+                  <span className="font-mono-num hidden text-[10px] tracking-wider text-[#9BA4B5] uppercase sm:inline">
                     · 3D FOIL KART
                   </span>
                 </div>
 
-                <h1 className="font-display mt-2 text-2xl font-bold tracking-wide text-white uppercase sm:text-4xl">
+                <h1 className="font-display mt-1.5 text-[clamp(1.15rem,0.85rem+2.2vw,2.25rem)] leading-tight font-bold tracking-wide text-white uppercase sm:mt-2">
                   {character.name.split(' · ')[0] ?? character.name}
                 </h1>
                 {character.name.includes(' · ') ? (
-                  <div className="mt-1 inline-flex items-center rounded-md border border-[#F5C542]/40 bg-[#F5C542]/12 px-2.5 py-0.5 text-xs font-bold tracking-wide text-[#F5C542]">
+                  <div className="mt-1 inline-flex items-center rounded-md border border-[#F5C542]/40 bg-[#F5C542]/12 px-2 py-0.5 text-[11px] font-bold tracking-wide text-[#F5C542] sm:px-2.5 sm:text-xs">
                     {character.name.split(' · ').slice(1).join(' · ')}
                   </div>
                 ) : null}
 
-                <p className="mt-2 text-sm leading-relaxed text-[#9BA4B5]">
+                <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#9BA4B5] sm:mt-2 sm:line-clamp-none sm:text-sm">
                   {character.description ||
                     'Bu karakter için açık artırma teklifleri devam ediyor.'}
                 </p>
               </div>
 
               {/* Broadcast Lower-Third Timing / Bid Box */}
-              <div className="relative overflow-hidden rounded-xl border border-white/12 bg-[#090B10]/95 p-4">
+              <div className="stage-bid-col relative overflow-hidden rounded-xl border border-white/12 bg-[#090B10]/95 p-3 sm:p-4">
                 <div
                   aria-hidden="true"
                   className={`absolute inset-y-0 left-0 w-1.5 ${
@@ -317,19 +322,19 @@ export function AuctionStage({
                   }`}
                 />
 
-                <div className="flex flex-wrap items-center justify-between gap-3 pl-2">
+                <div className="flex flex-wrap items-center justify-between gap-2 pl-2 sm:gap-3">
                   <div>
-                    <div className="font-mono-num text-[11px] font-bold tracking-widest text-[#9BA4B5] uppercase">
+                    <div className="font-mono-num text-[10px] font-bold tracking-widest text-[#9BA4B5] uppercase sm:text-[11px]">
                       {state.currentBidder
                         ? 'Güncel En Yüksek Teklif'
                         : 'Henüz Teklif Yok'}
                     </div>
                     <div
                       key={`${state.currentBid}-${state.currentBidder ?? 'none'}`}
-                      className="animate-bid-pop font-mono-num mt-1 text-4xl font-extrabold text-[#F5C542] sm:text-5xl"
+                      className="animate-bid-pop font-mono-num mt-0.5 text-3xl font-extrabold text-[#F5C542] sm:mt-1 sm:text-5xl"
                     >
                       {state.currentBid}
-                      <span className="ml-1 text-2xl">{currency}</span>
+                      <span className="ml-1 text-lg sm:text-2xl">{currency}</span>
                     </div>
                   </div>
 
@@ -339,7 +344,7 @@ export function AuctionStage({
                     </div>
                     {bidderName ? (
                       <div
-                        className={`mt-1 inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-display text-sm font-bold uppercase ${
+                        className={`mt-1 inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 font-display text-xs font-bold uppercase sm:px-3 sm:py-1.5 sm:text-sm ${
                           state.currentBidder === 'blue'
                             ? 'border-[#2196F3]/60 bg-[#2196F3]/20 text-sky-200'
                             : 'border-[#F44336]/60 bg-[#F44336]/20 text-rose-200'
@@ -348,7 +353,7 @@ export function AuctionStage({
                         {bidderName}
                       </div>
                     ) : (
-                      <div className="font-mono-num mt-1 text-sm font-bold text-white/75">
+                      <div className="font-mono-num mt-1 text-xs font-bold text-white/75 sm:text-sm">
                         Min. açılış: {minBid}
                         {currency}
                       </div>
@@ -358,13 +363,13 @@ export function AuctionStage({
 
                 {/* Live Round Bid Strip */}
                 {recentRoundBids.length > 0 ? (
-                  <div className="mt-3 flex flex-wrap gap-1.5 border-t border-white/10 pt-3 pl-2">
+                  <div className="mt-2.5 flex flex-wrap gap-1.5 border-t border-white/10 pt-2.5 pl-2 sm:mt-3 sm:pt-3">
                     {recentRoundBids.map((entry) => {
                       const isBlue = entry.team === 'blue';
                       return (
                         <span
                           key={entry.id}
-                          className={`font-mono-num rounded border px-2 py-0.5 text-[11px] font-bold ${
+                          className={`font-mono-num rounded border px-2 py-0.5 text-[10px] font-bold sm:text-[11px] ${
                             entry.type === 'pass'
                               ? 'border-white/10 bg-white/5 text-[#9BA4B5]'
                               : isBlue

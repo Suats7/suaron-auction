@@ -118,7 +118,7 @@ export function CreateGameModal({
           <span className="mb-2 block text-xs font-semibold tracking-wider text-[#9BA4B5] uppercase">
             Oyun Modu
           </span>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3">
             <button
               type="button"
               onClick={() => setMode('local')}
@@ -169,7 +169,7 @@ export function CreateGameModal({
             required
             value={categoryId}
             onChange={(e) => setCategoryId(e.target.value)}
-            className="suaron-input mt-1.5 w-full rounded-xl border border-white/15 bg-[#0B0D12] px-3.5 py-2.5 text-sm text-white outline-none focus:border-[#F5C542]"
+            className="suaron-input mt-1.5 w-full rounded-xl border border-white/15 bg-[#0B0D12] px-3.5 py-2.5 text-base text-white outline-none focus:border-[#F5C542] sm:text-sm"
           >
             {categories.map((cat) => (
               <option key={cat.id} value={cat.id}>
@@ -195,7 +195,7 @@ export function CreateGameModal({
             id="create-scenario"
             value={selectedScenarioId}
             onChange={(e) => setSelectedScenarioId(e.target.value)}
-            className="suaron-input mt-1.5 w-full rounded-xl border border-white/15 bg-[#0B0D12] px-3.5 py-2.5 text-sm text-white outline-none focus:border-[#F5C542]"
+            className="suaron-input mt-1.5 w-full rounded-xl border border-white/15 bg-[#0B0D12] px-3.5 py-2.5 text-base text-white outline-none focus:border-[#F5C542] sm:text-sm"
           >
             <option value="">
               🎲 Rastgele Senaryo (Her Maç Farklı Kartlar &amp; Farklı Konsept)
@@ -228,7 +228,7 @@ export function CreateGameModal({
               maxLength={32}
               value={blueName}
               onChange={(e) => setBlueName(e.target.value)}
-              className="suaron-input mt-1.5 w-full rounded-xl border border-[#2196F3]/40 bg-[#0B0D12] px-3.5 py-2 text-sm text-white outline-none focus:border-[#2196F3]"
+              className="suaron-input mt-1.5 w-full rounded-xl border border-[#2196F3]/40 bg-[#0B0D12] px-3.5 py-2 text-base text-white outline-none focus:border-[#2196F3] sm:text-sm"
             />
             <div className="suaron-field-error">
               <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -250,7 +250,7 @@ export function CreateGameModal({
               maxLength={32}
               value={redName}
               onChange={(e) => setRedName(e.target.value)}
-              className="suaron-input mt-1.5 w-full rounded-xl border border-[#F44336]/40 bg-[#0B0D12] px-3.5 py-2 text-sm text-white outline-none focus:border-[#F44336]"
+              className="suaron-input mt-1.5 w-full rounded-xl border border-[#F44336]/40 bg-[#0B0D12] px-3.5 py-2 text-base text-white outline-none focus:border-[#F44336] sm:text-sm"
             />
             <div className="suaron-field-error">
               <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -304,7 +304,7 @@ export function CreateGameModal({
           <SettingsBadgeSummary settings={settings} />
         </div>
 
-        <div className="flex items-center justify-end gap-2.5 border-t border-white/10 pt-4">
+        <div className="flex flex-col-reverse items-stretch justify-end gap-2.5 border-t border-white/10 pt-4 sm:flex-row sm:items-center">
           <button
             type="button"
             onClick={onClose}
@@ -315,7 +315,7 @@ export function CreateGameModal({
           <button
             type="submit"
             disabled={busy || (selectedCategory?.characterCount ?? 0) === 0}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#F5C542] px-5 py-2.5 text-sm font-bold text-[#0B0D12] shadow-lg shadow-[#F5C542]/20 transition hover:bg-[#fbd462] disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#F5C542] px-5 py-2.5 text-sm font-bold text-[#0B0D12] shadow-lg shadow-[#F5C542]/20 transition hover:bg-[#fbd462] disabled:opacity-50"
           >
             <Play className="h-4 w-4" aria-hidden="true" />
             <span>

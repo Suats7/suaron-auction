@@ -47,19 +47,19 @@ export function GameOverView({
           : 'Kadro Karşılaştırması Zamanı';
 
   return (
-    <main className="mx-auto w-full max-w-[1360px] flex-1 space-y-6 px-4 py-6 sm:px-6 sm:py-8">
+    <main className="mx-auto w-full max-w-[1360px] flex-1 space-y-5 px-3 py-4 sm:space-y-6 sm:px-6 sm:py-8">
       {/* Broadcast Championship Podium */}
       <section className="bg-carbon neon-stage-gold relative overflow-hidden rounded-2xl">
-        <div className="broadcast-stripes flex items-center justify-center gap-2 border-b border-white/10 py-2.5 text-xs font-bold tracking-widest text-[#F5C542] uppercase">
-          <Trophy className="h-4 w-4" aria-hidden="true" />
+        <div className="broadcast-stripes flex items-center justify-center gap-2 border-b border-white/10 px-3 py-2 text-[11px] font-bold tracking-widest text-[#F5C542] uppercase sm:py-2.5 sm:text-xs">
+          <Trophy className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span>YAYIN SONU · {state.categoryName}</span>
         </div>
 
-        <div className="p-6 text-center sm:p-8">
-          <h1 className="font-display text-3xl font-bold tracking-wide text-white uppercase sm:text-5xl">
+        <div className="p-4 text-center sm:p-8">
+          <h1 className="font-display text-[clamp(1.5rem,5vw,3rem)] leading-tight font-bold tracking-wide text-white uppercase">
             {winnerHeading}
           </h1>
-          <p className="mx-auto mt-2 max-w-2xl text-sm text-[#9BA4B5] sm:text-base">
+          <p className="mx-auto mt-2 max-w-2xl text-xs text-[#9BA4B5] sm:text-base">
             {state.winnerReason ??
               'Tüm karakterler dağıtıldı. İki takımın kadrolarını ve harcamalarını inceleyin.'}
           </p>
@@ -76,38 +76,38 @@ export function GameOverView({
           ) : null}
 
           {state.settings.winnerRule === 'roster_comparison' && isHost ? (
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+            <div className="mt-4 flex flex-col items-stretch justify-center gap-2 sm:mt-5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2.5">
               <button
                 type="button"
                 onClick={() => onDeclareWinner('blue')}
-                className="console-key-blue rounded-xl px-4 py-2 text-xs font-extrabold uppercase"
+                className="console-key-blue w-full rounded-xl px-4 py-2.5 text-xs font-extrabold uppercase sm:w-auto sm:py-2"
               >
                 {blue.name} Kazandı
               </button>
               <button
                 type="button"
                 onClick={() => onDeclareWinner('draw')}
-                className="console-key-dark rounded-xl px-4 py-2 text-xs font-extrabold uppercase"
+                className="console-key-dark w-full rounded-xl px-4 py-2.5 text-xs font-extrabold uppercase sm:w-auto sm:py-2"
               >
                 Berabere
               </button>
               <button
                 type="button"
                 onClick={() => onDeclareWinner('red')}
-                className="console-key-red rounded-xl px-4 py-2 text-xs font-extrabold uppercase"
+                className="console-key-red w-full rounded-xl px-4 py-2.5 text-xs font-extrabold uppercase sm:w-auto sm:py-2"
               >
                 {red.name} Kazandı
               </button>
             </div>
           ) : null}
 
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-5 flex flex-col items-stretch justify-center gap-2.5 sm:mt-6 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
             {isHost ? (
               <>
                 <button
                   type="button"
                   onClick={onRematch}
-                  className="console-key-gold inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-extrabold uppercase"
+                  className="console-key-gold inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-extrabold uppercase sm:w-auto"
                 >
                   <RotateCcw className="h-4 w-4" aria-hidden="true" />
                   <span>Aynı Ayarlarla Tekrar Oyna</span>
@@ -116,7 +116,7 @@ export function GameOverView({
                   <button
                     type="button"
                     onClick={onUndo}
-                    className="console-key-dark inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-bold uppercase"
+                    className="console-key-dark inline-flex w-full items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-bold uppercase sm:w-auto"
                   >
                     <Undo2 className="h-4 w-4" aria-hidden="true" />
                     <span>Son İşlemi Geri Al</span>
@@ -127,7 +127,7 @@ export function GameOverView({
             <button
               type="button"
               onClick={onExitToLobby}
-              className="console-key-dark inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold uppercase"
+              className="console-key-dark inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold uppercase sm:w-auto"
             >
               <Home className="h-4 w-4" aria-hidden="true" />
               <span>Ana Menüye Dön</span>
@@ -137,8 +137,8 @@ export function GameOverView({
       </section>
 
       {/* Highlight Broadcast Metrics */}
-      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <article className="bg-carbon broadcast-panel rounded-2xl border border-[#F5C542]/40 p-4">
+      <section className="grid grid-cols-2 gap-3 lg:grid-cols-4 sm:gap-4">
+        <article className="bg-carbon broadcast-panel col-span-2 rounded-2xl border border-[#F5C542]/40 p-3.5 sm:col-span-1 sm:p-4">
           <div className="flex items-center gap-2 text-xs font-bold tracking-wider text-[#F5C542] uppercase">
             <Award className="h-4 w-4" aria-hidden="true" />
             <span>En Pahalı Transfer</span>
@@ -252,12 +252,12 @@ export function GameOverView({
           return (
             <div
               key={player.team}
-              className={`bg-carbon rounded-2xl p-5 ${
+              className={`bg-carbon rounded-2xl p-3.5 sm:p-5 ${
                 isBlue ? 'neon-panel-blue' : 'neon-panel-red'
               }`}
             >
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
-                <div>
+              <div className="flex flex-col gap-3 border-b border-white/10 pb-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:pb-4">
+                <div className="min-w-0">
                   <span
                     className={`font-mono-num text-xs font-bold tracking-wider uppercase ${
                       isBlue ? 'text-sky-300' : 'text-rose-300'
@@ -265,13 +265,13 @@ export function GameOverView({
                   >
                     {isBlue ? 'P1 // Mavi Takım' : 'P2 // Kırmızı Takım'}
                   </span>
-                  <h2 className="font-display text-2xl font-bold text-white uppercase">
+                  <h2 className="font-display text-xl font-bold text-white uppercase sm:text-2xl">
                     {player.name}
                   </h2>
                 </div>
 
-                <div className="flex gap-2.5 text-right">
-                  <div className="rounded-xl border border-white/10 bg-[#090B10] px-3 py-2">
+                <div className="grid grid-cols-3 gap-2 text-right sm:flex sm:gap-2.5">
+                  <div className="rounded-xl border border-white/10 bg-[#090B10] px-2.5 py-2 sm:px-3">
                     <div className="text-[10px] text-[#9BA4B5] uppercase">
                       Harcama
                     </div>

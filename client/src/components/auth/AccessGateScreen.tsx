@@ -104,7 +104,7 @@ export function AccessGateScreen({ onUnlocked }: AccessGateScreenProps) {
                   if (errorMessage) setErrorMessage(null);
                 }}
                 placeholder="Arkadaş grubunuzun şifresini girin..."
-                className="w-full rounded-xl border border-white/15 bg-[#080A0F] py-2.5 pr-11 pl-3.5 text-sm text-white outline-none transition focus:border-[#F5C542]"
+                className="w-full rounded-xl border border-white/15 bg-[#080A0F] py-2.5 pr-11 pl-3.5 text-base text-white outline-none transition focus:border-[#F5C542] sm:text-sm"
               />
               <button
                 type="button"
