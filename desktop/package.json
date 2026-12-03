@@ -1,0 +1,85 @@
+{
+  "name": "suaron-auction-desktop",
+  "productName": "SUARON AUCTION",
+  "version": "1.0.0",
+  "description": "SUARON AUCTION — Broadcast Arena Masaüstü Uygulaması",
+  "author": "SUARON AUCTION",
+  "license": "UNLICENSED",
+  "private": true,
+  "type": "module",
+  "main": "dist/main.mjs",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "icons": "electron scripts/generate-icons.mjs",
+    "bundle": "node scripts/build-desktop.mjs",
+    "dev": "node scripts/build-desktop.mjs && electron .",
+    "package:win": "node scripts/build-desktop.mjs && electron-builder --win"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.3.0",
+    "socket.io": "^4.8.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "electron": "^45.6.0",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  },
+  "build": {
+    "appId": "com.suaron.auction",
+    "productName": "SUARON AUCTION",
+    "asar": true,
+    "directories": {
+      "output": "release",
+      "buildResources": "assets"
+    },
+    "files": [
+      "dist/**/*",
+      "assets/icon.png",
+      "assets/icon.ico"
+    ],
+    "extraResources": [
+      {
+        "from": "renderer",
+        "to": "renderer"
+      }
+    ],
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "artifactName": "SUARON-AUCTION-Setup-${version}.exe",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "SUARON AUCTION",
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "installerHeaderIcon": "assets/icon.ico",
+      "deleteAppDataOnUninstall": false
+    },
+    "portable": {
+      "artifactName": "SUARON-AUCTION-Portable-${version}.exe"
+    }
+  }
+}

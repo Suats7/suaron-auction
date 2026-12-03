@@ -1,0 +1,27 @@
+{
+  "name": "SUARON AUCTION — Broadcast Arena",
+  "short_name": "SUARON",
+  "description": "İki kişilik gerçek zamanlı açık artırma ve kadro kurma strateji oyunu.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#0B0D12",
+  "background_color": "#0B0D12",
+  "lang": "tr",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

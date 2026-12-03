@@ -1,0 +1,538 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #0B0D12;
+  --color-surface: #151922;
+  --color-surface-elevated: #1C2230;
+  --color-team-blue: #2196F3;
+  --color-team-red: #F44336;
+  --color-accent-gold: #F5C542;
+  --color-ink: #FFFFFF;
+  --color-ink-muted: #9BA4B5;
+  --font-display: "Chakra Petch", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --color-scrollbar-track: #0B0D12;
+  --color-scrollbar-thumb: #364158;
+  scrollbar-color: var(--color-scrollbar-thumb) var(--color-scrollbar-track);
+  accent-color: #F5C542;
+  --in-oklab: ;
+  --in-oklch: ;
+}
+
+@supports (background: linear-gradient(in oklab, white, black)) {
+  :root {
+    --in-oklab: in oklab;
+    --in-oklch: in oklch;
+  }
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-block-size: 100dvh;
+  background-color: #0B0D12;
+  background-image:
+    radial-gradient(ellipse 70% 45% at 15% -5%, rgb(33 150 243 / 0.14), transparent 65%),
+    radial-gradient(ellipse 70% 45% at 85% -5%, rgb(244 67 54 / 0.14), transparent 65%),
+    repeating-linear-gradient(
+      45deg,
+      rgb(255 255 255 / 0.015) 0 2px,
+      transparent 0 6px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgb(255 255 255 / 0.015) 0 2px,
+      transparent 0 6px
+    );
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-block-size: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Carbon-fiber & broadcast studio surfaces */
+.bg-carbon {
+  background-color: #131720;
+  background-image:
+    linear-gradient(to bottom var(--in-oklab), rgb(255 255 255 / 0.045), transparent 36%),
+    repeating-linear-gradient(
+      45deg,
+      rgb(255 255 255 / 0.022) 0 2px,
+      rgb(0 0 0 / 0.18) 0 4px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgb(255 255 255 / 0.018) 0 2px,
+      transparent 0 4px
+    );
+}
+
+.broadcast-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgb(245 197 66 / 0.16) 0 6px,
+    transparent 0 12px
+  );
+}
+
+.broadcast-stripes-blue {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgb(33 150 243 / 0.24) 0 6px,
+    transparent 0 12px
+  );
+}
+
+.broadcast-stripes-red {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgb(244 67 54 / 0.24) 0 6px,
+    transparent 0 12px
+  );
+}
+
+/* Broadcast Angled Telemetry Slant Helpers */
+.broadcast-skew {
+  transform: skewX(-12deg);
+}
+
+.broadcast-unskew {
+  transform: skewX(12deg);
+}
+
+/* Custom scrollable regions with layout-shift protection */
+.suaron-scroll {
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-scrollbar-thumb) var(--color-scrollbar-track);
+}
+
+@supports not (scrollbar-color: auto) {
+  .suaron-scroll {
+    scrollbar-width: auto;
+  }
+  .suaron-scroll::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .suaron-scroll::-webkit-scrollbar-track {
+    background: var(--color-scrollbar-track);
+  }
+  .suaron-scroll::-webkit-scrollbar-thumb {
+    background: var(--color-scrollbar-thumb);
+    border-radius: 999px;
+  }
+}
+
+/* Responsive 3-tier Arena Grid */
+.arena-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "stage"
+    "blue"
+    "red";
+}
+
+@media (min-width: 768px) {
+  .arena-grid {
+    gap: 1.25rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "stage stage"
+      "blue red";
+    align-items: start;
+  }
+}
+
+@media (min-width: 1240px) {
+  .arena-grid {
+    gap: 1.25rem;
+    grid-template-columns: minmax(255px, 305px) minmax(0, 1fr) minmax(255px, 305px);
+    grid-template-areas: "blue stage red";
+    align-items: start;
+  }
+}
+
+.arena-blue {
+  grid-area: blue;
+  min-inline-size: 0;
+}
+
+.arena-stage {
+  grid-area: stage;
+  min-inline-size: 0;
+}
+
+.arena-red {
+  grid-area: red;
+  min-inline-size: 0;
+}
+
+/* Broadcast Panels with Multi-layered Shadows */
+.broadcast-panel {
+  border: 1px solid rgb(255 255 255 / 0.12);
+  box-shadow:
+    0 16px 38px rgb(0 0 0 / 0.55),
+    0 2px 6px rgb(0 0 0 / 0.4),
+    inset 0 1px 0 rgb(255 255 255 / 0.07);
+}
+
+.neon-panel-blue {
+  border: 1px solid rgb(33 150 243 / 0.48);
+  box-shadow:
+    0 14px 34px rgb(0 0 0 / 0.52),
+    0 0 28px rgb(33 150 243 / 0.12),
+    inset 0 1px 0 rgb(147 197 253 / 0.16);
+}
+
+.neon-panel-blue-active {
+  border: 1.5px solid #2196F3;
+  box-shadow:
+    0 16px 40px rgb(0 0 0 / 0.58),
+    0 0 36px rgb(33 150 243 / 0.3),
+    inset 0 1px 0 rgb(147 197 253 / 0.25);
+}
+
+.neon-panel-red {
+  border: 1px solid rgb(244 67 54 / 0.48);
+  box-shadow:
+    0 14px 34px rgb(0 0 0 / 0.52),
+    0 0 28px rgb(244 67 54 / 0.12),
+    inset 0 1px 0 rgb(252 165 165 / 0.16);
+}
+
+.neon-panel-red-active {
+  border: 1.5px solid #F44336;
+  box-shadow:
+    0 16px 40px rgb(0 0 0 / 0.58),
+    0 0 36px rgb(244 67 54 / 0.3),
+    inset 0 1px 0 rgb(252 165 165 / 0.25);
+}
+
+.neon-stage-gold {
+  border: 1px solid rgb(245 197 66 / 0.42);
+  box-shadow:
+    0 20px 52px rgb(0 0 0 / 0.65),
+    0 0 40px rgb(245 197 66 / 0.1),
+    inset 0 1px 0 rgb(245 197 66 / 0.2);
+}
+
+/* High-Contrast Broadcast Console Keys */
+.console-key-blue {
+  background: linear-gradient(to bottom var(--in-oklab), #299cf6, #1565c0);
+  color: #FFFFFF;
+  border: 1px solid rgb(147 197 253 / 0.45);
+  box-shadow: 0 3px 0 #0d3d7a, 0 6px 14px rgb(33 150 243 / 0.25), inset 0 1px 0 rgb(255 255 255 / 0.28);
+}
+.console-key-blue:hover:not(:disabled) {
+  background: linear-gradient(to bottom var(--in-oklab), #42abff, #1976d2);
+}
+.console-key-blue:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #0d3d7a;
+}
+
+.console-key-red {
+  background: linear-gradient(to bottom var(--in-oklab), #f55145, #b71c1c);
+  color: #FFFFFF;
+  border: 1px solid rgb(252 165 165 / 0.45);
+  box-shadow: 0 3px 0 #6e1010, 0 6px 14px rgb(244 67 54 / 0.25), inset 0 1px 0 rgb(255 255 255 / 0.25);
+}
+.console-key-red:hover:not(:disabled) {
+  background: linear-gradient(to bottom var(--in-oklab), #ff685d, #c62828);
+}
+.console-key-red:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #6e1010;
+}
+
+.console-key-gold {
+  background: linear-gradient(to bottom var(--in-oklab), #ffd45a, #d99b16);
+  color: #0B0D12;
+  border: 1px solid rgb(255 241 194 / 0.7);
+  box-shadow: 0 3px 0 #8f6208, 0 8px 20px rgb(245 197 66 / 0.28), inset 0 1px 0 rgb(255 255 255 / 0.45);
+}
+.console-key-gold:hover:not(:disabled) {
+  background: linear-gradient(to bottom var(--in-oklab), #ffe07c, #ebb023);
+}
+.console-key-gold:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #8f6208;
+}
+
+.console-key-dark {
+  background: linear-gradient(to bottom var(--in-oklab), #1f2635, #121620);
+  color: #FFFFFF;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  box-shadow: 0 3px 0 #07090d, inset 0 1px 0 rgb(255 255 255 / 0.12);
+}
+.console-key-dark:hover:not(:disabled) {
+  border-color: rgb(245 197 66 / 0.55);
+}
+.console-key-dark:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #07090d;
+}
+
+/* 3D Collectible Foil Card */
+.foil-card-stage {
+  perspective: 960px;
+}
+
+.foil-card-inner {
+  position: relative;
+  isolation: isolate;
+  transform-style: preserve-3d;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
+  will-change: transform;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  }
+}
+
+.foil-sheen {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: var(--foil-opacity, 0.24);
+  transition: opacity 0.2s ease;
+  mix-blend-mode: color-dodge;
+  background:
+    radial-gradient(
+      circle at var(--mx, 50%) var(--my, 35%),
+      rgb(255 245 200 / 0.38) 0%,
+      rgb(245 197 66 / 0.16) 28%,
+      transparent 62%
+    );
+}
+
+.foil-prism {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: calc(var(--foil-opacity, 0.24) * 0.72);
+  transition: opacity 0.2s ease;
+  mix-blend-mode: overlay;
+  background:
+    repeating-linear-gradient(
+      115deg,
+      transparent 0 12px,
+      rgb(245 197 66 / 0.16) 14px 16px,
+      rgb(33 150 243 / 0.14) 22px 24px,
+      transparent 28px 40px
+    );
+}
+
+/* Live Broadcast Ticker */
+@keyframes tickerScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.broadcast-ticker-track {
+  display: flex;
+  width: max-content;
+  gap: 2rem;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: tickerScroll 34s linear infinite;
+  }
+}
+
+.broadcast-ticker-wrap:hover .broadcast-ticker-track,
+.broadcast-ticker-wrap:focus-within .broadcast-ticker-track,
+.broadcast-ticker-wrap[data-paused="true"] .broadcast-ticker-track {
+  animation-play-state: paused;
+}
+
+/* Native Top-Layer Modal Dialogs */
+dialog.suaron-dialog {
+  margin: auto;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: 1.25rem;
+  background-color: #151922;
+  color: #FFFFFF;
+  inline-size: min(94dvw, var(--dialog-max-w, 42rem));
+  max-block-size: 90dvh;
+  box-shadow: 0 24px 70px rgb(0 0 0 / 0.75), 0 0 0 1px rgb(245 197 66 / 0.16);
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.22s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+dialog.suaron-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.suaron-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgb(5 7 12 / 0);
+  backdrop-filter: blur(0px);
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 0.22s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+dialog.suaron-dialog[open]:where(:not([data-closing])) {
+  display: flex;
+  flex-direction: column;
+  opacity: 1;
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateY(0) scale(1);
+
+    @starting-style {
+      transform: translateY(10px) scale(0.96);
+    }
+  }
+}
+
+dialog.suaron-dialog[open]:where(:not([data-closing]))::backdrop {
+  background-color: rgb(5 7 12 / 0.78);
+  backdrop-filter: blur(6px);
+
+  @starting-style {
+    background-color: rgb(5 7 12 / 0);
+    backdrop-filter: blur(0px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.suaron-dialog {
+    transform: translateY(8px) scale(0.96);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.suaron-dialog,
+  dialog.suaron-dialog::backdrop {
+    transition-duration: 0.1s;
+  }
+}
+
+/* Form validation only after user interaction */
+.suaron-input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: #F44336;
+  background-color: rgb(244 67 54 / 0.1);
+}
+
+.suaron-field-error {
+  display: none;
+  color: #FCA5A5;
+  font-size: 0.8125rem;
+  margin-block-start: 0.35rem;
+}
+
+.suaron-input:is(:user-invalid, .user-invalid-fallback) + .suaron-field-error {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+/* Subtle motion animations respecting reduced motion */
+@keyframes cardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes bidPop {
+  0% {
+    transform: scale(0.94);
+    opacity: 0.75;
+  }
+  60% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes stampEnter {
+  0% {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-card-reveal {
+  opacity: 1;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: cardReveal 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+.animate-bid-pop {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: bidPop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+.animate-stamp-enter {
+  transform: none;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: stampEnter 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@media (forced-colors: active) {
+  .broadcast-panel,
+  .neon-panel-blue,
+  .neon-panel-blue-active,
+  .neon-panel-red,
+  .neon-panel-red-active,
+  .neon-stage-gold,
+  dialog.suaron-dialog {
+    border: 2px solid CanvasText;
+  }
+}

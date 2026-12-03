@@ -1,0 +1,31 @@
+{
+  "name": "suaron-auction",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n API,WEB -c cyan,magenta \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "npm --workspace=server run dev",
+    "dev:client": "npm --workspace=client run dev",
+    "build": "npm --workspace=shared run build && npm --workspace=client run build && npm --workspace=server run build",
+    "start": "npm --workspace=server run start",
+    "play:friend": "node scripts/play-with-friend.mjs",
+    "test": "npm --workspace=server run test",
+    "typecheck": "npm --workspace=shared run typecheck && npm --workspace=server run typecheck && npm --workspace=client run typecheck",
+    "desktop:dev": "npm --prefix desktop run dev",
+    "desktop:build": "npm --workspace=client run build && npm --prefix desktop run package:win",
+    "desktop:shortcut": "node desktop/scripts/create-desktop-shortcut.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0",
+    "typescript": "^7.0.2"
+  },
+  "overrides": {
+    "ws": "^8.23.1"
+  }
+}
