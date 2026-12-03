@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Check,
   Copy,
@@ -58,6 +58,10 @@ export function ArenaView({
   const [mobileTab, setMobileTab] = useState<'blue' | 'red' | 'log'>(() =>
     role === 'red' ? 'red' : 'blue'
   );
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [state.status, state.gameId]);
 
   const isHost =
     state.mode === 'local'
@@ -260,7 +264,7 @@ export function ArenaView({
   const currency = state.settings.currencySymbol;
 
   return (
-    <main className="mx-auto w-full max-w-[1480px] flex-1 space-y-3 px-2.5 py-2.5 sm:space-y-4 sm:px-6 sm:py-5">
+    <main className="safe-bottom mx-auto w-full max-w-[1480px] flex-1 space-y-2 px-2.5 pt-2 pb-6 sm:space-y-4 sm:px-6 sm:py-5">
       {/* F1 / Broadcast Match Scorebug Strip */}
       <section
         aria-label="Canlı yayın skor ve bütçe şeridi"
@@ -425,7 +429,7 @@ export function ArenaView({
         </div>
 
         {/* Center: Stage + Controls */}
-        <div className="arena-stage space-y-3 sm:space-y-4">
+        <div className="arena-stage space-y-2.5 sm:space-y-4">
           <AuctionStage
             state={state}
             isHost={isHost}

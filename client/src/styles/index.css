@@ -432,25 +432,30 @@ body {
 }
 
 /* 3D Collectible Foil Card */
-.foil-card-stage {
-  perspective: 960px;
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .foil-card-stage {
+    perspective: 960px;
+  }
 }
 
 .foil-card-inner {
   position: relative;
   isolation: isolate;
-  transform-style: preserve-3d;
-  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
-  will-change: transform;
+}
 
-  @media (prefers-reduced-motion: no-preference) and (hover: hover) {
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .foil-card-inner {
+    transform-style: preserve-3d;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
+    will-change: transform;
     transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
   }
 }
 
 @media (hover: none) {
-  .foil-card-inner {
-    will-change: auto;
+  .foil-sheen,
+  .foil-prism {
+    display: none;
   }
 }
 
@@ -646,7 +651,7 @@ dialog.suaron-dialog[open]:where(:not([data-closing]))::backdrop {
 
 .animate-card-reveal {
   opacity: 1;
-  @media (prefers-reduced-motion: no-preference) {
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) {
     animation: cardReveal 0.32s cubic-bezier(0.22, 1, 0.36, 1);
   }
 }

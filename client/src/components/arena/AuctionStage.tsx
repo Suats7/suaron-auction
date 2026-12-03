@@ -207,7 +207,7 @@ export function AuctionStage({
         </div>
       </div>
 
-      <div className="relative p-3 sm:p-6">
+      <div className="relative p-2.5 sm:p-6">
         {/* Previous Round Broadcast Banner */}
         {state.lastResolution ? (
           <div
@@ -310,7 +310,7 @@ export function AuctionStage({
               </div>
 
               {/* Broadcast Lower-Third Timing / Bid Box */}
-              <div className="stage-bid-col relative overflow-hidden rounded-xl border border-white/12 bg-[#090B10]/95 p-3 sm:p-4">
+              <div className="stage-bid-col relative overflow-hidden rounded-xl border border-white/12 bg-[#090B10]/95 p-2.5 sm:p-4">
                 <div
                   aria-hidden="true"
                   className={`absolute inset-y-0 left-0 w-1.5 ${
@@ -331,7 +331,7 @@ export function AuctionStage({
                     </div>
                     <div
                       key={`${state.currentBid}-${state.currentBidder ?? 'none'}`}
-                      className="animate-bid-pop font-mono-num mt-0.5 text-3xl font-extrabold text-[#F5C542] sm:mt-1 sm:text-5xl"
+                      className="animate-bid-pop font-mono-num mt-0.5 text-2xl font-extrabold text-[#F5C542] sm:mt-1 sm:text-5xl"
                     >
                       {state.currentBid}
                       <span className="ml-1 text-lg sm:text-2xl">{currency}</span>

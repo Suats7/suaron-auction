@@ -18,6 +18,14 @@ function appendPortraitVersion(url: string, cachedOnly = false): string {
   return cachedOnly ? `${url}${separator}v=3&cached=1` : `${url}${separator}v=3`;
 }
 
+function getPortraitInitials(name: string): string {
+  const baseName = (name.split(' · ')[0] ?? name).trim();
+  const parts = baseName.split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return 'SA';
+  if (parts.length === 1) return (parts[0] ?? 'SA').slice(0, 2).toUpperCase();
+  return `${parts[0]?.[0] ?? 'S'}${parts[parts.length - 1]?.[0] ?? 'A'}`.toUpperCase();
+}
+
 export function CharacterPortrait({
   name,
   imageUrl,
@@ -58,7 +66,7 @@ export function CharacterPortrait({
   }, []);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!interactive3d || !cardRef.current) return;
+    if (!interactive3d || !cardRef.current || e.pointerType === 'touch') return;
     const rect = cardRef.current.getBoundingClientRect();
     if (rect.width === 0 || rect.height === 0) return;
 
@@ -106,6 +114,8 @@ export function CharacterPortrait({
         ? 'border-[#F44336]/65 shadow-[0_18px_42px_rgba(244,67,54,0.22)]'
         : 'border-[#F5C542]/55 shadow-[0_18px_42px_rgba(245,197,66,0.18)]';
 
+  const initials = getPortraitInitials(name || 'SUARON');
+
   const cardBody = (
     <div
       ref={cardRef}
@@ -115,6 +125,25 @@ export function CharacterPortrait({
         interactive3d ? toneBorder : 'border-white/15'
       } ${sizeClass} ${className}`}
     >
+      {/* Static initials backdrop so portrait stays visible while SVG loads */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 z-0 flex flex-col items-center justify-center bg-gradient-to-br from-[#141925] via-[#0D111A] to-[#090B10] p-2 text-center"
+      >
+        <span
+          className={`font-display flex items-center justify-center rounded-xl border border-[#F5C542]/45 bg-[#151B28] font-bold tracking-wider text-white ${
+            size === 'sm'
+              ? 'h-7 w-7 text-[10px]'
+              : size === 'md'
+                ? 'h-10 w-10 text-xs'
+                : 'h-14 w-14 text-lg'
+          }`}
+          style={{ borderColor: accentColor }}
+        >
+          {initials}
+        </span>
+      </div>
+
       <img
         src={src}
         alt={name}
@@ -124,15 +153,15 @@ export function CharacterPortrait({
             setSrc(fallbackSrc);
           }
         }}
-        className="block h-full w-full object-cover"
+        className="relative z-[1] block h-full w-full object-cover"
       />
 
       {interactive3d ? (
         <>
-          <div className="foil-sheen" aria-hidden="true" />
-          <div className="foil-prism" aria-hidden="true" />
+          <div className="foil-sheen z-[2]" aria-hidden="true" />
+          <div className="foil-prism z-[2]" aria-hidden="true" />
           {lotLabel ? (
-            <div className="broadcast-skew pointer-events-none absolute right-2.5 bottom-2.5 border border-[#F5C542]/60 bg-[#0B0D12]/90 px-2 py-0.5 shadow-lg">
+            <div className="broadcast-skew pointer-events-none absolute right-2.5 bottom-2.5 z-[2] border border-[#F5C542]/60 bg-[#0B0D12]/90 px-2 py-0.5 shadow-lg">
               <span className="broadcast-unskew font-mono-num block text-[10px] font-extrabold tracking-wider text-[#F5C542]">
                 {lotLabel}
               </span>

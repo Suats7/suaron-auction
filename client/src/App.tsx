@@ -72,7 +72,7 @@ function AuthenticatedApp({
       setToasts((prev) => [...prev.slice(-3), { id, kind, message }]);
       setTimeout(() => {
         dismissToast(id);
-      }, 4200);
+      }, 3000);
     },
     [dismissToast]
   );
@@ -103,6 +103,10 @@ function AuthenticatedApp({
       setJoinOpen(true);
     }
   }, []);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [view]);
 
   const handleOpenCreate = (mode: GameMode = 'local', categoryId?: string) => {
     if (categoryId) setSelectedCategoryId(categoryId);

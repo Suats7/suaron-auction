@@ -106,8 +106,8 @@ function TeamControlCard({
     : 'Pas';
 
   return (
-    <div className={`rounded-xl border p-3 sm:p-3.5 ${borderTheme}`}>
-      <div className="mb-2 flex items-center justify-between gap-2">
+    <div className={`rounded-xl border p-2.5 sm:p-3.5 ${borderTheme}`}>
+      <div className="mb-1.5 flex items-center justify-between gap-2 sm:mb-2">
         <div className="flex min-w-0 items-center gap-2">
           <span
             className={`font-display truncate text-sm font-bold tracking-wide uppercase ${
@@ -199,7 +199,7 @@ function TeamControlCard({
                 onBid(team, parsed);
               }
             }}
-            className="mt-2.5 grid grid-cols-[68px_1fr_auto] items-center gap-1.5 sm:mt-3 sm:flex sm:flex-wrap sm:gap-2"
+            className="mt-2 grid grid-cols-[68px_1fr_auto] items-center gap-1.5 sm:mt-3 sm:flex sm:flex-wrap sm:gap-2"
           >
             <input
               type="number"
@@ -266,7 +266,7 @@ export function BidControls({
   return (
     <section
       aria-label="Açık artırma konsolu ve ilerleme"
-      className="bg-carbon broadcast-panel safe-bottom sticky bottom-0 z-20 space-y-3 rounded-t-2xl border-t-2 border-[#F5C542]/45 p-3 shadow-[0_-12px_32px_rgba(0,0,0,0.7)] md:static md:space-y-4 md:rounded-2xl md:border-t md:border-white/12 md:p-5 md:shadow-none"
+      className="bg-carbon broadcast-panel space-y-2.5 rounded-2xl p-2.5 sm:space-y-4 sm:p-5"
     >
       {/* Broadcast Progress Telemetry */}
       <div className="space-y-1.5 sm:space-y-2">
@@ -350,7 +350,7 @@ export function BidControls({
 
       {/* Host Hammer Action */}
       {isHost ? (
-        <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-white/10 pt-2.5 sm:gap-3 sm:pt-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-2 sm:gap-3 sm:pt-3">
           <p className="hidden text-xs text-[#9BA4B5] sm:block">
             {state.currentBidder
               ? `Çekiç vurulduğunda ${state.currentCharacter?.name}, ${state.currentBid}${state.settings.currencySymbol} karşılığında ${state.players[state.currentBidder].name} kadrosuna geçer.`
@@ -362,7 +362,7 @@ export function BidControls({
             type="button"
             disabled={state.status !== 'active'}
             onClick={onFinalize}
-            className="console-key-gold inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-extrabold tracking-wide uppercase disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto sm:px-5"
+            className="console-key-gold inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs font-extrabold tracking-wide uppercase disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto sm:px-5 sm:py-2.5"
           >
             <Gavel className="h-4 w-4" aria-hidden="true" />
             <span>
