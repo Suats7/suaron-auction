@@ -6,6 +6,14 @@ Two-player real-time interactive auction & squad-building web and Windows deskto
 
 ---
 
+## Interface Preview
+
+| Desktop Broadcast Arena (`1280×800`) | Mobile-First Arena (`390×664`) |
+| :---: | :---: |
+| ![Desktop Broadcast Arena](docs/screenshots/desktop-arena.png) | ![Mobile-First Arena](docs/screenshots/mobile-arena.png) |
+
+---
+
 ## Architecture Overview
 
 ```mermaid
@@ -28,6 +36,7 @@ flowchart LR
 - **Balanced 5v5 Auction Engine**: Enforces end-game equal squad completion guards (automatically locking a full roster and transferring remaining pool slots fairly so both squads finish equal).
 - **10 Categories × 1,000 Cards (10,000 Cards Total) + 90+ Scenarios**: Non-repeating deck selection (`selectDiverseDeck` + per-category history tracking) across *Historical Leaders, Nature & Predators, Ancient Mythology, World Cities, World Cuisine, Sports Arena (athlete-based), Classic Literature, Historical Inventions, Professions, Space & Cosmos*.
 - **SSRF-Hardened Broadcast SVG Portraits**: Fetches and disk-caches Wikimedia portraits locally with base64 inline SVG embedding, top/bottom vignettes, and automatic crest fallback when offline.
+- **Mobile-First Responsive Arena**: Container-query stage showcase (`@container stage`), dynamic viewport bounds (`dvh`/`dvw`), `44px` touch targets (`pointer: coarse`), safe-area insets, and zero-overlap mobile layout verified at `390×664` without breaking the 3-column desktop arena.
 - **Multi-Target Delivery**: Runs natively on Web, Docker / Render.com, Windows Desktop (`.exe` NSIS + Portable via Electron), or private friend play (`Arkadasla-Oyna.cmd`).
 
 ---
